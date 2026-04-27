@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 207 72% 9%;
+    --foreground: 0 0% 100%;
+    --card: 207 72% 9%;
+    --card-foreground: 0 0% 100%;
+    --popover: 207 72% 9%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 40 42% 57%;
+    --primary-foreground: 207 72% 9%;
+    --secondary: 200 13% 54%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 200 13% 54%;
+    --muted-foreground: 200 13% 54%;
+    --accent: 40 42% 57%;
+    --accent-foreground: 207 72% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 100% / 0.15;
+    --input: 0 0% 100% / 0.15;
+    --ring: 40 42% 57%;
+    --radius: 0rem;
+    --sidebar-background: 207 72% 9%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 40 42% 57%;
+    --sidebar-primary-foreground: 207 72% 9%;
+    --sidebar-accent: 200 13% 54%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 100% / 0.15;
+    --sidebar-ring: 40 42% 57%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-azul-profundo text-white font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .label-section {
+    @apply text-xs font-sans font-medium uppercase tracking-[0.08em] text-azul-claro;
+  }
+
+  .heading-2 {
+    @apply text-[42px] md:text-[80px] lg:text-[120px] font-display font-bold leading-[0.92] uppercase text-white;
+  }
+
+  .heading-3 {
+    @apply text-[32px] md:text-[42px] lg:text-[52px] font-display font-semibold leading-[0.95] text-white;
+  }
+
+  .heading-4 {
+    @apply text-[22px] md:text-[24px] lg:text-[28px] font-display font-normal leading-[1.3] text-white;
+  }
+
+  .text-body {
+    @apply text-[15px] md:text-[16px] font-sans font-normal leading-[1.6] text-azul-claro;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-dourado text-azul-profundo text-xs font-sans font-medium uppercase tracking-[0.08em] border border-dourado transition-all duration-300 hover:bg-white hover:border-white;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-transparent text-white text-xs font-sans font-medium uppercase tracking-[0.08em] border border-white transition-all duration-300 hover:bg-white hover:text-azul-profundo;
+  }
+
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-[1px] bg-dourado transform scale-x-0 origin-left transition-transform duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply scale-x-100;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom keyframe animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth scroll via Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
